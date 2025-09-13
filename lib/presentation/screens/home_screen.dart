@@ -61,7 +61,7 @@ class HomeScreen extends StatelessWidget {
                 BlocBuilder<GetNotesCubit, GetNotesStates>(
                   builder: (context, state) {
                     if (state is GetNotesLoadingState) {
-                      return Lottie.asset("");
+                    
                     }
                     return Expanded(
                       child: ListView.builder(
@@ -105,8 +105,10 @@ class HomeScreen extends StatelessWidget {
                         },
                       ),
                     );
+                    
                   },
                 ),
+                
               ],
             ),
           ),
