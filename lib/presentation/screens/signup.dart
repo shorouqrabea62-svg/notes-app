@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_project/core/utils/colors_manager.dart';
 import 'package:firebase_project/logic/signup/cubit.dart';
 import 'package:firebase_project/logic/signup/state.dart';
@@ -16,19 +17,13 @@ class Signup extends StatelessWidget {
       create: (context) => SignUPCubit(),
       child: BlocConsumer<SignUPCubit, SignUpStates>(
         listener: (context, state) {
-          if (state is SignUPSuccessState && state.fristTime == 1) {
+          if (state is SignUPSuccessState) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text("Successfully"),
                 backgroundColor: ColorsManager.primary,
               ),
             );
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => HomeScreen()),
-              (route) => false,
-            );
-          } else if (state is SignUPSuccessState) {
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => HomeScreen()),
@@ -47,9 +42,9 @@ class Signup extends StatelessWidget {
           return SafeArea(
             child: Scaffold(
               body: Padding(
-                padding: const EdgeInsets.only(top: 60, left: 20, right: 20),
+                padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
                 child: Column(
-                  spacing: 20,
+                  spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Column(
@@ -58,18 +53,18 @@ class Signup extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             Text(
-                              "Log in",
+                              "Log in".tr(),
                               style: TextStyle(
-                                fontSize: 25,
+                                fontSize: 20,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: "OpenSans",
                                 color: Colors.grey,
                               ),
                             ),
                             Text(
-                              "Sign up",
+                              "Sign up".tr(),
                               style: TextStyle(
-                                fontSize: 25,
+                                fontSize: 20,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: "OpenSans",
@@ -79,8 +74,8 @@ class Signup extends StatelessWidget {
                         ),
                         Divider(
                           color: Colors.black,
-                          indent: 220,
-                          endIndent: 30,
+                          indent: 180,
+                          endIndent: 50,
                           thickness: 3,
                         ),
                       ],
@@ -89,7 +84,7 @@ class Signup extends StatelessWidget {
                     Text(
                       "Your Email",
                       style: TextStyle(
-                        fontSize: 25,
+                        fontSize: 20,
                         fontWeight: FontWeight.w600,
                         fontFamily: "OpenSans",
                       ),
@@ -99,7 +94,7 @@ class Signup extends StatelessWidget {
                       decoration: InputDecoration(
                         hintText: "Enter your email",
                         hintStyle: TextStyle(
-                          fontSize: 20,
+                          fontSize: 16,
                           fontFamily: "OpenSans",
                           color: Colors.grey,
                         ),
@@ -120,7 +115,7 @@ class Signup extends StatelessWidget {
                     Text(
                       "Password",
                       style: TextStyle(
-                        fontSize: 25,
+                        fontSize: 20,
                         fontWeight: FontWeight.w600,
                         fontFamily: "OpenSans",
                       ),
@@ -130,12 +125,12 @@ class Signup extends StatelessWidget {
                       decoration: InputDecoration(
                         suffixIcon: Icon(
                           Icons.visibility_off,
-                          size: 30,
+                          size: 25,
                           color: Colors.grey,
                         ),
                         hintText: "Enter your password",
                         hintStyle: TextStyle(
-                          fontSize: 20,
+                          fontSize: 16,
                           fontFamily: "OpenSans",
                           color: Colors.grey,
                         ),

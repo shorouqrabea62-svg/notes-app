@@ -21,7 +21,7 @@ class AppButton extends StatelessWidget {
         function();
       },
       child: Container(
-        height: 80,
+        height: 60,
         width: width,
         decoration: BoxDecoration(
           color: ColorsManager.primary,
@@ -33,7 +33,7 @@ class AppButton extends StatelessWidget {
                 child: Text(
                   text,
                   style: TextStyle(
-                    fontSize: 25,
+                    fontSize: 20,
                     fontFamily: "OpenSans",
                     color: Colors.white,
                     fontWeight: FontWeight.w600,

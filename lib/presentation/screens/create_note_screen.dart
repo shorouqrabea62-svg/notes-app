@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_project/core/utils/colors_manager.dart';
 import 'package:firebase_project/data/note_model/note_model.dart';
 import 'package:firebase_project/logic/create_note/cubit.dart';
@@ -22,7 +25,7 @@ class NoteScreen extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text("Successfully"),
-                backgroundColor: Color(0xff4E55D7),
+                backgroundColor: ColorsManager.primary,
               ),
             );
             Navigator.pushAndRemoveUntil(
@@ -34,7 +37,7 @@ class NoteScreen extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage),
-                backgroundColor: Color(0xff4E55D7),
+                backgroundColor: ColorsManager.primary,
               ),
             );
           }
@@ -43,96 +46,149 @@ class NoteScreen extends StatelessWidget {
           return SafeArea(
             child: Scaffold(
               body: Padding(
-                padding: const EdgeInsets.only(top: 130, right: 50, left: 50),
-                child: Column(
-                  spacing: 20,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Create New Note",
-                      style: TextStyle(
-                        fontSize: 30,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text("Head line", style: TextStyle(fontSize: 20)),
-                    TextFormField(
-                      controller: headlineController,
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: Colors.grey.shade200,
-                        hintText: "Enter Note Address",
-                        hintStyle: TextStyle(color: Colors.grey),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: Colors.grey),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: Colors.grey),
+                padding: const EdgeInsets.only(top: 20, right: 50, left: 50),
+                child: SingleChildScrollView(
+                  child: Column(
+                    spacing: 20,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Create New Note".tr(),
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ),
-                    Text("Description", style: TextStyle(fontSize: 20)),
-                    TextFormField(
-                      controller: descriptionController,
-                      textAlignVertical: TextAlignVertical(y: -1),
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: Colors.grey.shade200,
-                        contentPadding: EdgeInsets.only(
-                          bottom: 200,
-                          left: 20,
-                          top: 10,
-                        ),
-                        hintText: "Enter Your Description",
-                        hintStyle: TextStyle(color: Colors.grey),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: Colors.grey),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: Colors.grey),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 100),
-                    Center(
-                      child: Container(
-                        width: double.infinity,
-                        height: 80,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadiusDirectional.circular(16),
-                          color: ColorsManager.primary
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Select Media",
-                            style: TextStyle(
-                              fontSize: 25,
-                              fontFamily: "OpenSans",
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      Text("Head line".tr(), style: TextStyle(fontSize: 20)),
+                      TextFormField(
+                        controller: headlineController,
+                        decoration: InputDecoration(
+                          filled: true,
+                          fillColor: Colors.grey.shade200,
+                          hintText: "Enter Note Address".tr(),
+                          hintStyle: TextStyle(color: Colors.grey),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Colors.grey),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Colors.grey),
                           ),
                         ),
                       ),
-                    ),
-                    AppButton(
-                      function: () {
-                        context.read<CreateNoteCubit>().createNote(
-                          NoteModel(
-                            headline: headlineController.text,
-                            description: descriptionController.text,
-                            createdAt: DateTime.now(),
+                      Text("Description".tr(), style: TextStyle(fontSize: 20)),
+                      TextFormField(
+                        controller: descriptionController,
+                        textAlignVertical: TextAlignVertical(y: -1),
+                        decoration: InputDecoration(
+                          filled: true,
+                          fillColor: Colors.grey.shade200,
+                          contentPadding: EdgeInsets.only(
+                            bottom: 200,
+                            left: 20,
+                            top: 10,
                           ),
-                        );
-                      },
-                      text: "Create",
-                      loadingState: (state is CreateNoteLoadingState),
-                    ),
-                  ],
+                          hintText: "Enter Your Description".tr(),
+                          hintStyle: TextStyle(color: Colors.grey),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Colors.grey),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Colors.grey),
+                          ),
+                        ),
+                      ),
+                      (context.read<CreateNoteCubit>().selectedimage != null)
+                          ? Image.file(
+                              File(
+                                context
+                                    .read<CreateNoteCubit>()
+                                    .selectedimage!
+                                    .path,
+                              ),
+                            )
+                          : SizedBox(),
+
+                      AppButton(
+                        function: () {
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context2) {
+                              return AlertDialog(
+                                content: SizedBox(
+                                  height: 130,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      AppButton(
+                                        function: () {
+                                          context
+                                              .read<CreateNoteCubit>()
+                                              .cameraImage();
+                                          Navigator.pop(context);
+                                        },
+                                        text: "Camera".tr(),
+                                      ),
+                                      Spacer(),
+                                      AppButton(
+                                        function: () {
+                                          context
+                                              .read<CreateNoteCubit>()
+                                              .galleryImage();
+                                          Navigator.pop(context);
+                                        },
+                                        text: "Gallery".tr(),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        text: "Select Media".tr(),
+                      ),
+                      AppButton(
+                        function: () async {
+                          if (context.read<CreateNoteCubit>().selectedimage !=
+                              null) {
+                            final downloadUrl = await context
+                                .read<CreateNoteCubit>()
+                                .uploadMedia(
+                                  File(
+                                    context
+                                        .read<CreateNoteCubit>()
+                                        .selectedimage!
+                                        .path,
+                                  ),
+                                );
+                            context.read<CreateNoteCubit>().createNote(
+                              NoteModel(
+                                headline: headlineController.text,
+                                description: descriptionController.text,
+                                createdAt: DateTime.now(),
+                                mediaUrl: downloadUrl,
+                              ),
+                            );
+                          } else {
+                            context.read<CreateNoteCubit>().createNote(
+                              NoteModel(
+                                headline: headlineController.text,
+                                description: descriptionController.text,
+                                createdAt: DateTime.now(),
+                              ),
+                            );
+                          }
+                        },
+                        text: "Create".tr(),
+                        loadingState: state is CreateNoteLoadingState,
+                      ),
+                      SizedBox(height: 10),
+                    ],
+                  ),
                 ),
               ),
             ),

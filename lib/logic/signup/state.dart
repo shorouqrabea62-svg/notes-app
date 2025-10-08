@@ -4,11 +4,7 @@ class SignUPInitialState extends SignUpStates {}
 
 class SignUPLoadingState extends SignUpStates {}
 
-class SignUPSuccessState extends SignUpStates {
-  bool homeScreen = false;
-  int? fristTime;
-  SignUPSuccessState({this.fristTime,required this.homeScreen});
-}
+class SignUPSuccessState extends SignUpStates {}
 
 class SignUPErrorState extends SignUpStates {
   final String errorMessage;

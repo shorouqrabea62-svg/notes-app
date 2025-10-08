@@ -22,4 +22,36 @@ class GetNotesCubit extends Cubit<GetNotesStates> {
       emit(GetNotesErrorState(errorMessage: e.toString()));
     }
   }
+
+  /// finction to convert english numbers to arabic numbers
+  String convertToArabicNumbers(String number) {
+    const List<String> english = [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+    ];
+    const List<String> arabic = [
+      '٠',
+      '١',
+      '٢',
+      '٣',
+      '٤',
+      '٥',
+      '٦',
+      '٧',
+      '٨',
+      '٩',
+    ];
+    for (var i = 0; i < english.length; i++) {
+      number = number.replaceAll(english[i], arabic[i]);
+    }
+    return number;
+  }
 }
